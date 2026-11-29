@@ -15,7 +15,7 @@
 export default {
     // REST-слой и таблицы интерфейса — без него журнал не покажет ничего
     gtsAPI: {
-        version: '1.1.6-beta',
+        version: '2.0.0-beta',   // путь API из настройки gtsapi_api_path
         service_url: 'modstore.pro',
         required: true,
     },

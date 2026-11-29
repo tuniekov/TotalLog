@@ -1,7 +1,7 @@
 export default {
     name:"TotalLog",
     name_lower:"totallog",
-    version:"1.0.0",
+    version:"1.0.1",
     release:"beta",
     schema:true,
     assets:true,

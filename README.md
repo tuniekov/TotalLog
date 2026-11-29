@@ -21,7 +21,8 @@ API, и запуски из консоли.
 ## Требования
 
 - MODX Revolution 2.8+, PHP 7.4+, MySQL 5.7+;
-- компонент **gtsAPI** — на нём держатся REST-слой и таблицы интерфейса.
+- компонент **gtsAPI 2.0.0** или новее — на нём держатся REST-слой и таблицы интерфейса. Путь API берётся из его
+  настройки `gtsapi_api_path` (по умолчанию `/gtsapi/`).
 
 Проверено установкой на чистые сайты:
 
@@ -97,7 +98,7 @@ Fenom: `{'!mixVue' | snippet : ['app'=>'totallog', 'config'=>['module'=>'TLAll']
 | `totallog_log_get` | 0 | писать ли GET-запросы |
 | `totallog_days` | 90 | срок хранения; чистка раз в сутки |
 | `totallog_analyzer_snippet` | `TotalLogAnalyzer` | сниппет, объясняющий смысл запроса |
-| `totallog_skip_urls` | `/api/totallog,/api/package,/assets/,/favicon` | что не логировать |
+| `totallog_skip_urls` | `/api/totallog,/api/package,/favicon` | что не логировать; `/api/` в начале маски — путь API gtsAPI, плагин подставит текущий (`gtsapi_api_path`) |
 | `totallog_parent_resource` | 0 | родитель страниц пакета |
 
 Настройки при обновлении пакета **не перезаписываются** (`update.settings: false`) —
