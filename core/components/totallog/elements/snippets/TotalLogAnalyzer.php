@@ -296,7 +296,9 @@ $tlPackage = function ($table) use ($modx) {
 
 // Таблица. У gtsAPI её имя стоит в URL (/api/TLItem/?api_action=options) — это НЕ компонент,
 // таблица живёт внутри пакета. Legacy getTables шлёт имя параметром table_name.
-if (preg_match('~^/api/([A-Za-z0-9_]+)~', $url, $m)) {
+// Путь API — настройка gtsapi_api_path; старые записи журнала — с «/api/» (до gtsAPI 2.0.0)
+$tlApiRe = '(?:' . preg_quote(trim((string)$modx->getOption('gtsapi_api_path', null, 'gtsapi'), ' /'), '~') . '|api)';
+if (preg_match('~^/' . $tlApiRe . '/([A-Za-z0-9_]+)~', $url, $m)) {
     $out['table_name'] = $m[1];
 } elseif (!empty($data['table_name']) && !is_array($data['table_name'])) {
     $out['table_name'] = (string)$data['table_name'];
@@ -305,7 +307,7 @@ if (preg_match('~^/api/([A-Za-z0-9_]+)~', $url, $m)) {
 // gtsAPI не требует api_action: route() выводит действие из HTTP-метода, и у половины
 // записей поле «Действие» пустовало (PATCH-правки, PUT-создания, DELETE-удаления).
 // Раскладка — как в tableAPIController::route()/route_post().
-if ($action === '' && strpos($url, '/api/') === 0) {
+if ($action === '' && preg_match('~^/' . $tlApiRe . '/~', $url)) {
     $tlByMethod = [
         'GET'     => 'read',
         'PUT'     => 'create',
@@ -605,7 +607,7 @@ if ($out['raschet_ids'] === '') {
     }
 }
 // Правка самого расчёта: POST /api/gsRaschet/508 — ид только в адресе
-if ($out['raschet_ids'] === '' && preg_match('~^/api/gsRaschets?/(\d+)~i', $url, $m)) {
+if ($out['raschet_ids'] === '' && preg_match('~^/' . $tlApiRe . '/gsRaschets?/(\d+)~i', $url, $m)) {
     $out['raschet_ids'] = $m[1];
 }
 

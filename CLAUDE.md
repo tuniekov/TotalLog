@@ -81,7 +81,7 @@
 | `totallog_log_get` | 0 | писать ли GET (иначе каждый хит пишет в базу) |
 | `totallog_days` | 90 | срок хранения; самоочистка раз в сутки при любом запросе |
 | `totallog_analyzer_snippet` | `TotalLogAnalyzer` | имя сниппета-анализатора |
-| `totallog_skip_urls` | `/api/totallog,/api/package,/favicon` | маски URL, которые не логируем |
+| `totallog_skip_urls` | `/api/totallog,/api/package,/favicon` | маски URL, которые не логируем; `/api/` в начале маски — путь API gtsAPI (`gtsapi_api_path`, по умолчанию `/gtsapi/`), плагин подставляет текущий |
 | `totallog_log_service` | 1 | писать ли служебные действия |
 | `totallog_service_actions` | `options,read,get,autocomplete,…` | что считать служебным |
 | `totallog_log_modx` | 1 | писать ли возню менеджера MODX |

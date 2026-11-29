@@ -54,10 +54,14 @@ if ($url === '' && PHP_SAPI === 'cli') {
 }
 
 // Не логируем сами себя и статику
+// Путь API gtsAPI — настройка gtsapi_api_path («/gtsapi/»; до gtsAPI 2.0.0 был «/api/»)
+$tlApi = '/' . trim((string)$modx->getOption('gtsapi_api_path', null, 'gtsapi'), ' /') . '/';
 $skip = trim((string)$modx->getOption('totallog_skip_urls', null, ''));
 if ($skip !== '') {
     foreach (explode(',', $skip) as $mask) {
         $mask = trim($mask);
+        // маска из старой настройки «/api/…» — это путь API, какой бы он ни был сейчас
+        if (strpos($mask, '/api/') === 0) $mask = $tlApi . substr($mask, 5);
         if ($mask !== '' && strpos($url, $mask) !== false) {
             return;
         }
@@ -204,8 +208,8 @@ $snapshot = [
 ];
 
 // Перехват ответа API: без него в журнале «перемещено» стояло бы и там, где сервер
-// отказал. Буферизуем только /api/ (ответ — небольшой JSON), храним первые 8 КБ.
-if (strpos($url, '/api/') === 0) {
+// отказал. Буферизуем только запросы API (ответ — небольшой JSON), храним первые 8 КБ.
+if (strpos($url, $tlApi) === 0) {
     ob_start(function ($buf) {
         if (!isset($GLOBALS['totallog_response'])) {
             $GLOBALS['totallog_response'] = substr($buf, 0, 8192);

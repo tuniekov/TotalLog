@@ -76,6 +76,7 @@ export default {
         // ⚠️ НЕ ставить сюда '/assets/': legacy-компоненты (ZagruzkaTable, Lusya и др.)
         // шлют действия на /assets/components/<пакет>/action.php — они бы не логировались.
         // Статика (css/js/картинки) MODX не бутстрапит, её глушить не надо.
+        // «/api/» в начале маски — путь API gtsAPI (gtsapi_api_path), плагин подставит текущий
         'value': '/api/totallog,/api/package,/favicon',
         'area': 'totallog_main',
     },
